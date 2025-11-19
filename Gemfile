@@ -12,6 +12,8 @@ gem "redis", "~> 5.0"
 gem "bunny", "~> 2.23"
 # Elasticsearch client
 gem "elasticsearch", "~> 8.15"
+# Job scheduler
+gem "rufus-scheduler"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]

@@ -322,6 +322,8 @@ GEM
     ruby-vips (2.2.5)
       ffi (~> 1.12)
       logger
+    rufus-scheduler (3.9.2)
+      fugit (~> 1.1, >= 1.11.1)
     securerandom (0.4.1)
     set (1.1.2)
     solid_cable (3.0.12)
@@ -410,6 +412,7 @@ DEPENDENCIES
   rails (~> 8.1.1)
   redis (~> 5.0)
   rubocop-rails-omakase
+  rufus-scheduler
   solid_cable
   solid_cache
   solid_queue

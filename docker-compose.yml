@@ -139,6 +139,33 @@ services:
       timeout: 10s
       retries: 10
 
+  scheduler:
+    build:
+      context: /home/bahgat/chat-system
+      dockerfile: Dockerfile.dev
+    command: bash -c "./bin/rails db:prepare && bundle exec rake scheduler:start"
+    volumes:
+      - /home/bahgat/chat-system:/app
+    environment:
+      DB_HOST: db
+      DB_USERNAME: root
+      DB_PASSWORD: password
+      DB_NAME: chat_system_development
+      REDIS_URL: redis://redis:6379/0
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+      ELASTICSEARCH_URL: http://elasticsearch:9200
+      RAILS_ENV: development
+      RAILS_LOG_TO_STDOUT: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_started
+
 volumes:
   db-data:
 
