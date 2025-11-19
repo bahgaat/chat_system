@@ -1,6 +1,6 @@
 # Chat System API
 
-Simple Rails API that manages client applications and exposes two endpoints for creating an application token and fetching an application's details.
+Simple Rails API that manages client applications, chats, and messages. Applications can create chats asynchronously, stream message creation through RabbitMQ/Redis, persist messages in MySQL, and index/search message content via Elasticsearch.
 
 ## Stack
 - Ruby 3.3.4 / Rails 8.1
@@ -37,3 +37,58 @@ Response: `200 OK`
 ```
 
 Returns `404` if the token does not exist.
+
+### Create chat
+```
+POST /applications/:application_token/chats
+```
+Response: `201 Created`
+```
+{ "chat_number": 1 }
+```
+Generates the next chat number in Redis and enqueues the creation request on RabbitMQ. The chat record is persisted asynchronously by `ChatCreationWorker`.
+
+### List chats
+```
+GET /applications/:application_token/chats
+```
+Response: `200 OK`
+```
+[
+  { "id": 1, "token": "...", "chat_number": 1, "messages_count": 0 }
+]
+```
+
+### Create message
+```
+POST /applications/:application_token/chats/:chat_number/messages
+Body: { "message_data": "hello world" }
+```
+Response: `202 Accepted`
+```
+{ "message_number": 1 }
+```
+Generates the next `message_number` via Redis (`INCR`), enqueues the payload on RabbitMQ, and persists/indexes it asynchronously. The worker upserts into MySQL and Elasticsearch and retries via queue re-delivery on failures.
+
+### List messages
+```
+GET /applications/:application_token/chats/:chat_number/messages
+```
+Response: `200 OK`
+```
+[
+  { "id": 1, "message_data": "hello world", "message_number": 1, "chat_id": 1 }
+]
+```
+
+### Search messages
+```
+GET /applications/:application_token/chats/:chat_number/messages/search?text-partial=query
+```
+Response: `200 OK`
+```
+[
+  { "id": 1, "message_data": "hello world", "message_number": 1, "chat_id": 1 }
+]
+```
+Search results are returned from Elasticsearch using a prefix match over `message_data`.

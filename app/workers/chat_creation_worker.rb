@@ -1,9 +1,10 @@
 class ChatCreationWorker
   QUEUE_NAME = 'chat_creation_queue'
+  MAX_RETRIES = 5
+  RETRY_DELAY = 2
 
   def self.start
-    connection = Bunny.new(ENV['RABBITMQ_URL'] || 'amqp://guest:guest@localhost:5672')
-    connection.start
+    connection = establish_connection_with_retry
 
     channel = connection.create_channel
     queue = channel.queue(QUEUE_NAME, durable: true)
@@ -34,6 +35,27 @@ class ChatCreationWorker
   rescue Interrupt => _
     connection.close
     puts "\n [*] Worker stopped"
+  end
+
+  def self.establish_connection_with_retry
+    attempts = 0
+
+    begin
+      connection = Bunny.new(ENV['RABBITMQ_URL'] || 'amqp://guest:guest@localhost:5672')
+      connection.start
+      connection
+    rescue Bunny::TCPConnectionFailedForAllHosts, Bunny::HostListDepleted, Bunny::TCPConnectionFailed => e
+      attempts += 1
+      if attempts <= MAX_RETRIES
+        sleep_time = RETRY_DELAY * attempts
+        puts " [x] RabbitMQ not ready (#{e.message}). Retrying in #{sleep_time}s (attempt #{attempts}/#{MAX_RETRIES})"
+        sleep(sleep_time)
+        retry
+      end
+
+      puts " [x] Failed to connect to RabbitMQ after #{MAX_RETRIES} attempts"
+      raise
+    end
   end
 end
 
