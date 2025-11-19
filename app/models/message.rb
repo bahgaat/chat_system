@@ -1,5 +1,5 @@
 class Message < ApplicationRecord
-  belongs_to :chat, counter_cache: true
+  belongs_to :chat
 
   validates :message_data, presence: true
   validates :message_number, presence: true,
