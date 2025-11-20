@@ -171,4 +171,3 @@ class MessageSearchServiceTest < ActiveSupport::TestCase
     assert_equal [], results
   end
 end
-

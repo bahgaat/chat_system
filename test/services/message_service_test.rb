@@ -72,4 +72,3 @@ class MessageServiceTest < ActiveSupport::TestCase
     end
   end
 end
-

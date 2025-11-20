@@ -32,7 +32,6 @@ class ChatCreationWorkerTest < ActiveSupport::TestCase
 
     chats = Chat.where(token: @app.token)
     assert_equal 2, chats.count
-    assert_equal [1, 2], chats.pluck(:chat_number).sort
+    assert_equal [ 1, 2 ], chats.pluck(:chat_number).sort
   end
 end
-

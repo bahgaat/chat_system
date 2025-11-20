@@ -53,4 +53,3 @@ class ChatsController < ApplicationController
     render json: { error: "Chat not found" }, status: :not_found
   end
 end
-

@@ -143,4 +143,3 @@ class MessageCreationWorkerTest < ActiveSupport::TestCase
     end
   end
 end
-

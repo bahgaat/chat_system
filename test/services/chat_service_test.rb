@@ -42,4 +42,3 @@ class ChatServiceTest < ActiveSupport::TestCase
     ChatService.enqueue_chat_creation("token", 1)
   end
 end
-

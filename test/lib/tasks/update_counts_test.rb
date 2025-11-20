@@ -86,4 +86,3 @@ class UpdateCountsTaskTest < ActiveSupport::TestCase
     assert_equal 0, chat.messages_count
   end
 end
-
