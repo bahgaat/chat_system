@@ -479,11 +479,3 @@ Example error response:
   "error": "Application not found"
 }
 ```
-
-## Notes
-
-- All API responses exclude `id` fields as per design requirements
-- Sequential numbers (`chat_number`, `message_number`) are generated using Redis INCR for performance and race condition prevention
-- Database writes are asynchronous via RabbitMQ for improved API response times
-- Message search uses Elasticsearch with inverted indexes for efficient partial text matching
-- Count fields (`chats_count`, `messages_count`) are updated asynchronously via a cron job every 2 minutes
