@@ -31,21 +31,37 @@ class MessagesController < ApplicationController
   end
 
   def show
-    message_number = params[:message_number].to_i
-    if message_number <= 0
-      render json: { error: "Invalid message_number" }, status: :bad_request
+    message = find_message
+    return if performed?
+
+    render json: {
+      message_data: message.message_data,
+      message_number: message.message_number
+    }
+  end
+
+  def update
+    message = find_message
+    return if performed?
+
+    if message_params[:message_data].blank?
+      render json: { error: "message_data is required" }, status: :unprocessable_entity
       return
     end
 
-    message = @chat.messages.find_by(message_number: message_number)
-    if message.present?
+    if message.update(message_data: message_params[:message_data])
+      # Re-index in Elasticsearch after update
+      MessageSearchService.index_message(message)
       render json: {
         message_data: message.message_data,
         message_number: message.message_number
       }
     else
-      render json: { error: "Message not found" }, status: :not_found
+      render json: { errors: message.errors.full_messages }, status: :unprocessable_entity
     end
+  rescue StandardError => e
+    Rails.logger.error("Failed to update message: #{e.message}")
+    render json: { error: "Unable to update message" }, status: :service_unavailable
   end
 
   def search
@@ -84,6 +100,22 @@ class MessagesController < ApplicationController
     return if @chat.present?
 
     render json: { error: "Chat not found" }, status: :not_found
+  end
+
+  def find_message
+    message_number = params[:message_number].to_i
+    if message_number <= 0
+      render json: { error: "Invalid message_number" }, status: :bad_request
+      return nil
+    end
+
+    message = @chat.messages.find_by(message_number: message_number)
+    if message.blank?
+      render json: { error: "Message not found" }, status: :not_found
+      return nil
+    end
+
+    message
   end
 
   def message_params

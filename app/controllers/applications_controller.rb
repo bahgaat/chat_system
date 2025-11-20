@@ -1,5 +1,5 @@
 class ApplicationsController < ApplicationController
-  before_action :set_application, only: :show
+  before_action :set_application, only: %i[show update]
 
   def create
     application = Application.new(name: application_params[:client_name])
@@ -19,6 +19,19 @@ class ApplicationsController < ApplicationController
     render json: applications
   end
 
+  def update
+    if update_params[:name].blank?
+      render json: { error: "name is required" }, status: :unprocessable_entity
+      return
+    end
+
+    if @application.update(name: update_params[:name])
+      render json: serialize_application(@application)
+    else
+      render json: { errors: @application.errors.full_messages }, status: :unprocessable_entity
+    end
+  end
+
   private
 
   def set_application
@@ -30,6 +43,10 @@ class ApplicationsController < ApplicationController
 
   def application_params
     params.permit(:client_name)
+  end
+
+  def update_params
+    params.permit(:name)
   end
 
   def serialize_application(application)

@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
-  resources :applications, only: %i[create show index], param: :token do
+  resources :applications, only: %i[create show index update], param: :token do
     resources :chats, only: %i[create index show], param: :chat_number do
-      resources :messages, only: %i[create index show], param: :message_number do
+      resources :messages, only: %i[create index show update], param: :message_number do
         collection do
           get :search
         end
