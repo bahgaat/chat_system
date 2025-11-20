@@ -62,6 +62,15 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 end
 
+group :test do
+  # Mock Redis for testing
+  gem "fakeredis"
+  # Mock HTTP requests (for Elasticsearch)
+  gem "webmock"
+  # Stubbing and mocking library
+  gem "mocha"
+end
+
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
