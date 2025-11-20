@@ -2,11 +2,11 @@
 services:
   app:
     build:
-      context: /home/bahgat/chat-system
+      context: .
       dockerfile: Dockerfile.dev
     command: bash -c "rm -f tmp/pids/server.pid && ./bin/rails db:prepare && ./bin/rails server -b 0.0.0.0 -p 3000"
     volumes:
-      - /home/bahgat/chat-system:/app
+      - .:/app
     environment:
       DB_HOST: db
       DB_USERNAME: root
@@ -31,11 +31,11 @@ services:
 
   worker:
     build:
-      context: /home/bahgat/chat-system
+      context: .
       dockerfile: Dockerfile.dev
     command: bash -c "./bin/rails db:prepare && bundle exec rake chat:worker"
     volumes:
-      - /home/bahgat/chat-system:/app
+      - .:/app
     environment:
       DB_HOST: db
       DB_USERNAME: root
@@ -58,11 +58,11 @@ services:
 
   message_worker:
     build:
-      context: /home/bahgat/chat-system
+      context: .
       dockerfile: Dockerfile.dev
     command: bash -c "./bin/rails db:prepare && bundle exec rake message:worker"
     volumes:
-      - /home/bahgat/chat-system:/app
+      - .:/app
     environment:
       DB_HOST: db
       DB_USERNAME: root
@@ -141,11 +141,11 @@ services:
 
   scheduler:
     build:
-      context: /home/bahgat/chat-system
+      context: .
       dockerfile: Dockerfile.dev
     command: bash -c "./bin/rails db:prepare && bundle exec rake scheduler:start"
     volumes:
-      - /home/bahgat/chat-system:/app
+      - .:/app
     environment:
       DB_HOST: db
       DB_USERNAME: root
