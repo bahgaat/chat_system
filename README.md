@@ -504,3 +504,90 @@ Example error response:
   "error": "Application not found"
 }
 ```
+
+## Testing
+
+The project includes a comprehensive test suite covering services, workers, and rake tasks. Tests use mocking for external services (Redis, RabbitMQ, Elasticsearch) to ensure fast, isolated, and reliable test execution.
+
+### Running Tests
+
+**Run all tests:**
+```bash
+docker-compose exec app bin/rails test
+```
+
+**Run specific test file:**
+```bash
+docker-compose exec app bin/rails test test/services/message_service_test.rb
+```
+
+**Run specific test method:**
+```bash
+docker-compose exec app bin/rails test test/services/message_service_test.rb:11
+```
+
+**Run all service tests:**
+```bash
+docker-compose exec app bin/rails test test/services/
+```
+
+**Run all worker tests:**
+```bash
+docker-compose exec app bin/rails test test/workers/
+```
+
+**Run all rake task tests:**
+```bash
+docker-compose exec app bin/rails test test/lib/tasks/
+```
+
+**Verbose output (shows test names as they run):**
+```bash
+docker-compose exec app bin/rails test --verbose
+```
+
+### Test Structure
+
+```
+test/
+├── test_helper.rb              # Test configuration and setup
+├── services/                    # Service layer tests
+│   ├── message_service_test.rb
+│   ├── chat_service_test.rb
+│   └── message_search_service_test.rb
+├── workers/                     # Worker tests
+│   ├── message_creation_worker_test.rb
+│   └── chat_creation_worker_test.rb
+└── lib/tasks/                  # Rake task tests
+    └── update_counts_test.rb
+```
+
+### Test Coverage
+
+**Services (3 test files, 8 tests):**
+- `MessageServiceTest`: Redis INCR for message numbers, RabbitMQ enqueueing, error handling
+- `ChatServiceTest`: Redis INCR for chat numbers, RabbitMQ enqueueing
+- `MessageSearchServiceTest`: Elasticsearch indexing, search functionality, error handling
+
+**Workers (2 test files, 8 tests):**
+- `MessageCreationWorkerTest`: Message processing, validation, idempotency, Elasticsearch indexing
+- `ChatCreationWorkerTest`: Chat creation logic
+
+**Rake Tasks (1 test file, 6 tests):**
+- `UpdateCountsTaskTest`: Count updates for chats and messages, edge cases, multiple entities
+
+**Total:** 26 tests, 68 assertions
+
+### Testing Approach
+
+- **Mocking Strategy**: External services (Redis, RabbitMQ, Elasticsearch) are mocked using `fakeredis`, `mocha`, and `webmock` to ensure fast, isolated tests
+- **Real Database**: Uses test database for ActiveRecord models and database operations
+- **Focus**: Tests focus on business logic (services, workers) rather than HTTP layer (controllers)
+- **Parallel Execution**: Tests run in parallel for faster execution
+
+### Test Dependencies
+
+The following gems are used for testing (in `Gemfile`):
+- `fakeredis` - In-memory Redis for testing
+- `webmock` - HTTP request mocking (for Elasticsearch)
+- `mocha` - Stubbing and mocking library
