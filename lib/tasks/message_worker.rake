@@ -5,4 +5,3 @@ namespace :message do
     MessageCreationWorker.start
   end
 end
-

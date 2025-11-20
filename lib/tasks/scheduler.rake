@@ -1,7 +1,7 @@
 namespace :scheduler do
   desc "Start the scheduler to run periodic tasks"
   task start: :environment do
-    require 'rufus-scheduler'
+    require "rufus-scheduler"
 
     scheduler = Rufus::Scheduler.new
 
@@ -9,11 +9,11 @@ namespace :scheduler do
     puts "Counts update will run every 2 minutes"
 
     # Schedule counts update every 2 minutes
-    scheduler.every '2m' do
+    scheduler.every "2m" do
       puts "[#{Time.current}] Running counts:update..."
       begin
-        Rake::Task['counts:update'].reenable
-        Rake::Task['counts:update'].invoke
+        Rake::Task["counts:update"].reenable
+        Rake::Task["counts:update"].invoke
       rescue StandardError => e
         puts "Error running counts:update: #{e.message}"
         puts e.backtrace
@@ -24,4 +24,3 @@ namespace :scheduler do
     scheduler.join
   end
 end
-

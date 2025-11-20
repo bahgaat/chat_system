@@ -38,4 +38,3 @@ namespace :counts do
     puts "Counts updated successfully at #{Time.current}"
   end
 end
-

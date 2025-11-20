@@ -1,5 +1,5 @@
 class ChatCreationWorker
-  QUEUE_NAME = 'chat_creation_queue'
+  QUEUE_NAME = "chat_creation_queue"
   MAX_RETRIES = 5
   RETRY_DELAY = 2
 
@@ -14,8 +14,8 @@ class ChatCreationWorker
     queue.subscribe(block: true, manual_ack: true) do |delivery_info, _properties, body|
       begin
         message = JSON.parse(body)
-        application_token = message['application_token']
-        chat_number = message['chat_number']
+        application_token = message["application_token"]
+        chat_number = message["chat_number"]
 
         # Insert into Chat table
         Chat.create!(
@@ -58,4 +58,3 @@ class ChatCreationWorker
     end
   end
 end
-

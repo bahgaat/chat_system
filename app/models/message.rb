@@ -6,4 +6,3 @@ class Message < ApplicationRecord
                              numericality: { only_integer: true, greater_than: 0 },
                              uniqueness: { scope: :chat_id }
 end
-

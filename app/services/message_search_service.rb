@@ -1,5 +1,5 @@
 class MessageSearchService
-  INDEX_NAME = 'messages'.freeze
+  INDEX_NAME = "messages".freeze
 
   class << self
     def index_message(message)
@@ -40,11 +40,11 @@ class MessageSearchService
         }
       )
 
-      response.dig('hits', 'hits')&.map do |hit|
-        source = hit['_source']
+      response.dig("hits", "hits")&.map do |hit|
+        source = hit["_source"]
         {
-          'message_data' => source['message_data'],
-          'message_number' => source['message_number']
+          "message_data" => source["message_data"],
+          "message_number" => source["message_number"]
         }
       end || []
     rescue Elasticsearch::Transport::Transport::Errors::NotFound
@@ -62,10 +62,10 @@ class MessageSearchService
           body: {
             mappings: {
               properties: {
-                id: { type: 'long' },
-                chat_id: { type: 'long' },
-                message_number: { type: 'long' },
-                message_data: { type: 'text' }
+                id: { type: "long" },
+                chat_id: { type: "long" },
+                message_number: { type: "long" },
+                message_data: { type: "text" }
               }
             }
           }
@@ -82,4 +82,3 @@ class MessageSearchService
     end
   end
 end
-

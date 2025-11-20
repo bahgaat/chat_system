@@ -10,4 +10,3 @@ class CreateApplications < ActiveRecord::Migration[8.1]
     add_index :applications, :token, unique: true
   end
 end
-

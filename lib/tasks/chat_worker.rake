@@ -5,4 +5,3 @@ namespace :chat do
     ChatCreationWorker.start
   end
 end
-

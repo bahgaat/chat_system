@@ -8,7 +8,6 @@ class CreateMessages < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :messages, [:chat_id, :message_number], unique: true, name: 'idx_token_message_number'
+    add_index :messages, [ :chat_id, :message_number ], unique: true, name: 'idx_token_message_number'
   end
 end
-

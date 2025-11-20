@@ -7,4 +7,3 @@ class Chat < ApplicationRecord
   validates :messages_count, presence: true, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validates :chat_number, uniqueness: { scope: :token }
 end
-

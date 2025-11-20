@@ -1,5 +1,5 @@
 class MessageService
-  QUEUE_NAME = 'message_creation_queue'
+  QUEUE_NAME = "message_creation_queue"
 
   def self.generate_message_number(application_token, chat_number)
     redis = Redis.new(url: ConfigHelper.redis_url)
@@ -29,4 +29,3 @@ class MessageService
     "application:#{application_token}:chat:#{chat_number}:message_number"
   end
 end
-

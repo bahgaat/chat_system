@@ -31,7 +31,7 @@ class MessagesController < ApplicationController
   end
 
   def search
-    search_term = params['text-partial'] || params[:text_partial]
+    search_term = params["text-partial"] || params[:text_partial]
     if search_term.blank?
       render json: { error: "text-partial parameter is required" }, status: :bad_request
       return
@@ -72,4 +72,3 @@ class MessagesController < ApplicationController
     params.permit(:message_data)
   end
 end
-

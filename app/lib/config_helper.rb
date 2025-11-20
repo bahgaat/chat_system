@@ -17,16 +17,15 @@ module ConfigHelper
     end
 
     def redis_url
-      get_env('REDIS_URL', fallback: 'redis://localhost:6379/0')
+      get_env("REDIS_URL", fallback: "redis://localhost:6379/0")
     end
 
     def rabbitmq_url
-      get_env('RABBITMQ_URL', fallback: 'amqp://guest:guest@localhost:5672')
+      get_env("RABBITMQ_URL", fallback: "amqp://guest:guest@localhost:5672")
     end
 
     def elasticsearch_url
-      get_env('ELASTICSEARCH_URL', fallback: 'http://localhost:9200')
+      get_env("ELASTICSEARCH_URL", fallback: "http://localhost:9200")
     end
   end
 end
-

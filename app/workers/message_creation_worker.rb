@@ -1,5 +1,5 @@
 class MessageCreationWorker
-  QUEUE_NAME = 'message_creation_queue'.freeze
+  QUEUE_NAME = "message_creation_queue".freeze
   MAX_RETRIES = 5
   RETRY_DELAY = 2
 
@@ -28,12 +28,12 @@ class MessageCreationWorker
   end
 
   def self.process(payload)
-    application_token = payload['application_token']
-    chat_number = payload['chat_number']
-    message_number = payload['message_number']
-    message_data = payload['message_data']
+    application_token = payload["application_token"]
+    chat_number = payload["chat_number"]
+    message_number = payload["message_number"]
+    message_data = payload["message_data"]
 
-    raise ArgumentError, 'Missing payload data' if [application_token, chat_number, message_number, message_data].any?(&:blank?)
+    raise ArgumentError, "Missing payload data" if [ application_token, chat_number, message_number, message_data ].any?(&:blank?)
 
     chat = Chat.find_by!(token: application_token, chat_number: chat_number)
     message = chat.messages.find_or_initialize_by(message_number: message_number)
@@ -64,4 +64,3 @@ class MessageCreationWorker
     end
   end
 end
-

@@ -9,6 +9,6 @@ class CreateChats < ActiveRecord::Migration[8.1]
     end
 
     add_foreign_key :chats, :applications, column: :token, primary_key: :token
-    add_index :chats, [:token, :chat_number], unique: true, name: 'idx_token_chat_number'
+    add_index :chats, [ :token, :chat_number ], unique: true, name: 'idx_token_chat_number'
   end
 end

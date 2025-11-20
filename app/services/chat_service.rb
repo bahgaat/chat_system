@@ -1,5 +1,5 @@
 class ChatService
-  QUEUE_NAME = 'chat_creation_queue'
+  QUEUE_NAME = "chat_creation_queue"
 
   def self.generate_chat_number(application_token)
     redis = Redis.new(url: ConfigHelper.redis_url)
@@ -22,4 +22,3 @@ class ChatService
     connection.close
   end
 end
-
