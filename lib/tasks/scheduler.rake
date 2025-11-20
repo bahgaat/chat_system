@@ -6,10 +6,10 @@ namespace :scheduler do
     scheduler = Rufus::Scheduler.new
 
     puts "Starting scheduler..."
-    puts "Counts update will run every 2 minutes"
+    puts "Counts update will run every 50 minutes"
 
-    # Schedule counts update every 2 minutes
-    scheduler.every "2m" do
+    # Schedule counts update every 50 minutes
+    scheduler.every "50m" do
       puts "[#{Time.current}] Running counts:update..."
       begin
         Rake::Task["counts:update"].reenable

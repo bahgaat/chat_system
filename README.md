@@ -1,6 +1,6 @@
 # Chat System 
 
-Simple Rails app that manages client applications, chats, and messages. Applications can create chats asynchronously, stream message creation through RabbitMQ/Redis, persist messages in MySQL, and index/search message content via Elasticsearch.
+Simple Rails appgi that manages client applications, chats, and messages. Applications can create chats asynchronously, stream message creation through RabbitMQ/Redis, persist messages in MySQL, and index/search message content via Elasticsearch.
 
 ## Stack
 - Ruby 3.3.4 / Rails 8.1
@@ -68,7 +68,7 @@ Simple Rails app that manages client applications, chats, and messages. Applicat
                    │                                      │
                    │  ┌──────────────────────────────────┘
                    │  │
-                   │  │ (every 2 min)
+                   │  │ (every 50 min)
                    │  │
                    ▼  ▼
             ┌──────────────┐
@@ -484,7 +484,7 @@ curl "http://localhost:3000/applications/4b7017ecb840440096935ef7a50b20da/chats/
 - Handles retries on failure
 
 ### Scheduler (Cron Job)
-- Runs every 2 minutes
+- Runs every 50 minutes
 - Updates `chats_count` in `Application` table
 - Updates `messages_count` in `Chat` table
 - Uses temporary tables for efficient batch updates
