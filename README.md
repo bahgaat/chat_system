@@ -139,17 +139,19 @@ Simple Rails app that manages client applications, chats, and messages. Applicat
 
 ## Database Schema
 
+**Note:** Primary keys (PK) are automatically indexed by MySQL, so they are not listed separately in the indexes section.
+
 ```
 ┌─────────────────────────────────────┐
 │         applications                │
 ├─────────────────────────────────────┤
-│ PK token (string)                   │
+│ PK token (string) [auto-indexed]   │
 │    name (string)                    │
 │    chats_count (bigint)             │
 │    created_at, updated_at            │
 ├─────────────────────────────────────┤
-│ Indexes:                            │
-│ - UNIQUE(token)                     │
+│ Additional Indexes:                 │
+│ (none - PK provides unique index)   │
 └─────────────────────────────────────┘
             │
             │ 1:N (token)
@@ -157,13 +159,13 @@ Simple Rails app that manages client applications, chats, and messages. Applicat
 ┌─────────────────────────────────────┐
 │            chats                     │
 ├─────────────────────────────────────┤
-│ PK id (bigint)                      │
+│ PK id (bigint) [auto-indexed]       │
 │ FK token (string) → applications     │
 │    chat_number (bigint)             │
 │    messages_count (bigint)           │
 │    created_at, updated_at            │
 ├─────────────────────────────────────┤
-│ Indexes:                            │
+│ Additional Indexes:                 │
 │ - UNIQUE(token, chat_number)        │
 │   [idx_token_chat_number]           │
 └─────────────────────────────────────┘
@@ -173,13 +175,13 @@ Simple Rails app that manages client applications, chats, and messages. Applicat
 ┌─────────────────────────────────────┐
 │          messages                    │
 ├─────────────────────────────────────┤
-│ PK id (bigint)                      │
+│ PK id (bigint) [auto-indexed]       │
 │ FK chat_id (bigint) → chats         │
 │    message_data (text, 4GB limit)   │
 │    message_number (bigint)          │
 │    created_at, updated_at            │
 ├─────────────────────────────────────┤
-│ Indexes:                            │
+│ Additional Indexes:                 │
 │ - UNIQUE(chat_id, message_number)   │
 │   [idx_token_message_number]        │
 │ - INDEX(chat_id)                    │
