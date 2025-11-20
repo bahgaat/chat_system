@@ -47,7 +47,7 @@ class MessageCreationWorker
     attempts = 0
 
     begin
-      connection = Bunny.new(ENV['RABBITMQ_URL'] || 'amqp://guest:guest@localhost:5672')
+      connection = Bunny.new(ConfigHelper.rabbitmq_url)
       connection.start
       connection
     rescue Bunny::TCPConnectionFailedForAllHosts, Bunny::HostListDepleted, Bunny::TCPConnectionFailed => e

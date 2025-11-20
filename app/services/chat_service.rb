@@ -2,12 +2,12 @@ class ChatService
   QUEUE_NAME = 'chat_creation_queue'
 
   def self.generate_chat_number(application_token)
-    redis = Redis.new(url: ENV['REDIS_URL'] || 'redis://localhost:6379/0')
+    redis = Redis.new(url: ConfigHelper.redis_url)
     redis.incr("application:#{application_token}:chat_number")
   end
 
   def self.enqueue_chat_creation(application_token, chat_number)
-    connection = Bunny.new(ENV['RABBITMQ_URL'] || 'amqp://guest:guest@localhost:5672')
+    connection = Bunny.new(ConfigHelper.rabbitmq_url)
     connection.start
 
     channel = connection.create_channel
