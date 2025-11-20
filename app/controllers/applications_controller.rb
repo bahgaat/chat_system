@@ -14,6 +14,11 @@ class ApplicationsController < ApplicationController
     render json: serialize_application(@application)
   end
 
+  def index
+    applications = Application.select(:token, :name, :chats_count)
+    render json: applications
+  end
+
   private
 
   def set_application

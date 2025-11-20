@@ -30,6 +30,24 @@ class MessagesController < ApplicationController
     render json: messages
   end
 
+  def show
+    message_number = params[:message_number].to_i
+    if message_number <= 0
+      render json: { error: "Invalid message_number" }, status: :bad_request
+      return
+    end
+
+    message = @chat.messages.find_by(message_number: message_number)
+    if message.present?
+      render json: {
+        message_data: message.message_data,
+        message_number: message.message_number
+      }
+    else
+      render json: { error: "Message not found" }, status: :not_found
+    end
+  end
+
   def search
     search_term = params["text-partial"] || params[:text_partial]
     if search_term.blank?
