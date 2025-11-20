@@ -1,6 +1,6 @@
-# Chat System API
+# Chat System 
 
-Simple Rails API that manages client applications, chats, and messages. Applications can create chats asynchronously, stream message creation through RabbitMQ/Redis, persist messages in MySQL, and index/search message content via Elasticsearch.
+Simple Rails app that manages client applications, chats, and messages. Applications can create chats asynchronously, stream message creation through RabbitMQ/Redis, persist messages in MySQL, and index/search message content via Elasticsearch.
 
 ## Stack
 - Ruby 3.3.4 / Rails 8.1
@@ -54,16 +54,39 @@ Simple Rails API that manages client applications, chats, and messages. Applicat
                                     │ MessageCreat │
                                     └──────┬───────┘
                                            │
-                    ┌──────────────────────┼──────────────────────┐
-                    │                      │                      │
-                    ▼                      ▼                      ▼
-            ┌──────────────┐      ┌──────────────┐      ┌──────────────┐
-            │    MySQL     │      │ Elasticsearch│      │   Scheduler  │
-            │              │      │              │      │              │
-            │ Insert Chat  │      │ Index Message│      │ Update Counts│
-            │ Insert Msg   │      │ (inverted    │      │ (every 2 min)│
-            │              │      │  index)     │      │              │
-            └──────────────┘      └──────────────┘      └──────────────┘
+                    ┌──────────────────────┼──────────────┐
+                    │                      │              │
+                    ▼                      ▼              │
+            ┌──────────────┐      ┌──────────────┐       │
+            │    MySQL     │      │ Elasticsearch│       │
+            │              │      │              │       │
+            │ Insert Chat  │      │ Index Message│       │
+            │ Insert Msg   │      │ (inverted    │       │
+            │              │      │  index)     │       │
+            └──────┬───────┘      └──────────────┘       │
+                   │                                      │
+                   │                                      │
+                   │  ┌──────────────────────────────────┘
+                   │  │
+                   │  │ (every 2 min)
+                   │  │
+                   ▼  ▼
+            ┌──────────────┐
+            │   Scheduler  │
+            │              │
+            │ Read counts  │
+            │ Update counts│
+            └──────┬───────┘
+                   │
+                   │ Write back
+                   ▼
+            ┌──────────────┐
+            │    MySQL     │
+            │              │
+            │ Update       │
+            │ chats_count  │
+            │ messages_count│
+            └──────────────┘
 ```
 
 ## Design Decisions
