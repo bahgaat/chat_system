@@ -11,7 +11,14 @@ class ChatsController < ApplicationController
 
   def index
     chats = Chat.where(token: @application.token)
-                .select(:token, :chat_number, :messages_count)
+                .pluck(:token, :chat_number, :messages_count)
+                .map do |token, chat_number, messages_count|
+      {
+        token: token,
+        chat_number: chat_number,
+        messages_count: messages_count
+      }
+    end
 
     render json: chats
   end
