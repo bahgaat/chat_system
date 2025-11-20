@@ -1,6 +1,6 @@
 # Chat System 
 
-Simple Rails appgi that manages client applications, chats, and messages. Applications can create chats asynchronously, stream message creation through RabbitMQ/Redis, persist messages in MySQL, and index/search message content via Elasticsearch.
+Rails appi that manages client applications, chats, and messages. Applications can create chats asynchronously, stream message creation through RabbitMQ/Redis, persist messages in MySQL, and index/search message content via Elasticsearch.
 
 ## Stack
 - Ruby 3.3.4 / Rails 8.1
