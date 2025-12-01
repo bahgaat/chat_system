@@ -11,7 +11,7 @@ gem "redis", "~> 5.0"
 # RabbitMQ client
 gem "bunny", "~> 2.23"
 # Elasticsearch client
-gem "elasticsearch", "~> 8.15"
+gem "elasticsearch", "~> 9.2"
 # Job scheduler
 gem "rufus-scheduler"
 # Use the Puma web server [https://github.com/puma/puma]
