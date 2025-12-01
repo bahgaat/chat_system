@@ -112,10 +112,10 @@ GEM
     elastic-transport (8.4.1)
       faraday (< 3)
       multi_json
-    elasticsearch (8.19.2)
+    elasticsearch (9.2.0)
       elastic-transport (~> 8.3)
-      elasticsearch-api (= 8.19.2)
-    elasticsearch-api (8.19.2)
+      elasticsearch-api (= 9.2.0)
+    elasticsearch-api (9.2.0)
       multi_json
     erb (6.0.0)
     erubi (1.13.1)
@@ -191,7 +191,7 @@ GEM
     mocha (2.8.2)
       ruby2_keywords (>= 0.0.5)
     msgpack (1.8.0)
-    multi_json (1.17.0)
+    multi_json (1.18.0)
     mysql2 (0.5.7)
       bigdecimal
     net-http (0.8.0)
@@ -417,7 +417,7 @@ DEPENDENCIES
   bundler-audit
   bunny (~> 2.23)
   debug
-  elasticsearch (~> 8.15)
+  elasticsearch (~> 9.2)
   fakeredis
   image_processing (~> 1.2)
   importmap-rails
